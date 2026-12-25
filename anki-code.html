@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第二種電気工事士 暗記カード（頻出順）</title>
   <style>
     body { font-family: sans-serif; background: #f5f5f5; padding: 20px; }
@@ -17,125 +18,134 @@
   <script>
     function toggleAnswer(el) {
       const ans = el.querySelector('.answer');
-      ans.style.display = (ans.style.display === 'block') ? 'none' : 'block';
+      const expanded = ans.style.display !== 'block';
+      ans.style.display = expanded ? 'block' : 'none';
+      el.setAttribute('aria-expanded', String(expanded));
+    }
+    function handleCardKey(event, el) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleAnswer(el);
+      }
     }
   </script>
 </head>
 <body>
 
 <h1>第二種電気工事士 暗記カード（頻出順）</h1>
-<p>カードをクリックすると答えが表示されます。</p>
+<p>カードをクリック、タップ、またはEnter・Spaceキーで答えを表示できます。</p>
 
 <!-- 1. 電気の基礎（最頻出） -->
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">オームの法則の式は？</div>
   <div class="answer">V = I × R</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">電力の公式（最重要）は？</div>
   <div class="answer">P = V × I</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">力率とは何？</div>
   <div class="answer">有効電力 ÷ 皮相電力（cosθ）</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">直列回路で共通なのは？</div>
   <div class="answer">電流が共通</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">並列回路で共通なのは？</div>
   <div class="answer">電圧が共通</div>
 </div>
 
 <!-- 2. 配線図記号（超頻出） -->
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">片切スイッチの用途は？</div>
   <div class="answer">1か所から照明をON/OFFする。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">3路スイッチはどこで使う？</div>
   <div class="answer">2か所から照明をON/OFF（階段など）。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">4路スイッチはどこで使う？</div>
   <div class="answer">3か所以上から照明をON/OFF。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">接地極付きコンセントの特徴は？</div>
   <div class="answer">アース端子がある（緑線を接続）。</div>
 </div>
 
 <!-- 3. 電線の種類（頻出） -->
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">VVFケーブルの用途は？</div>
   <div class="answer">住宅の屋内配線（壁の中）。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">IV線の用途は？</div>
   <div class="answer">分電盤内の配線。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">接地線の色は？</div>
   <div class="answer">緑。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">接地側電線（白）はどこに接続？</div>
   <div class="answer">ソケット外側ねじ部／コンセントの長い穴。</div>
 </div>
 
 <!-- 4. 法令・施工（頻出） -->
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">D種接地工事の用途は？</div>
   <div class="answer">低圧機器の金属外箱の接地。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
-  <div class="question">絶縁抵抗の基準値（300V以下）は？</div>
-  <div class="answer">0.1MΩ以上。</div>
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
+  <div class="question">低圧電路の絶縁抵抗の基準値（省令第58条）は？</div>
+  <div class="answer">使用電圧300V以下・対地電圧150V以下：0.1MΩ以上。300V以下・対地電圧150V超：0.2MΩ以上。300V超の低圧電路：0.4MΩ以上。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">屋内配線の色分け3色は？</div>
   <div class="answer">黒（非接地側）、白（接地側）、緑（接地線）。</div>
 </div>
 
 <!-- 5. 器具（中頻出） -->
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">漏電遮断器（ELB）の役割は？</div>
   <div class="answer">漏電を検出して回路を遮断。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">安全ブレーカーの役割は？</div>
   <div class="answer">過電流から配線を保護。</div>
 </div>
 
 <!-- 6. 技能（結線・欠陥） -->
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">3路スイッチのコモン端子は何につなぐ？</div>
   <div class="answer">片側は電源、もう片側は照明へ。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">リングスリーブ「小」で圧着できる本数は？</div>
   <div class="answer">1.6mm × 2〜3本。</div>
 </div>
 
-<div class="card" onclick="toggleAnswer(this)">
+<div class="card" role="button" tabindex="0" aria-expanded="false" onclick="toggleAnswer(this)" onkeydown="handleCardKey(event, this)">
   <div class="question">技能試験で多い欠陥は？</div>
   <div class="answer">心線露出・圧着不良・被覆の剥きすぎ。</div>
 </div>
 
+<p>絶縁抵抗値の出典：<a href="https://www.safety-kanto.meti.go.jp/electric/data/seminar/r6fy_00.pdf#page=95">経済産業省 関東東北産業保安監督部（省令第58条）</a>。学習用の要約です。実際の電気工事は法令・資格要件を確認してください。</p>
 </body>
 </html>
