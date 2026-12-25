@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const html=fs.readFileSync(new URL('../anki-code.html',import.meta.url),'utf8');
+const ctx=vm.createContext({});vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx);
+test('all cards support keyboard and state feedback',()=>{const cards=html.match(/<div class="card"[^>]*>/g);assert.ok(cards.length>0);for(const card of cards){assert.match(card,/role="button"/);assert.match(card,/tabindex="0"/);assert.match(card,/aria-expanded="false"/);assert.match(card,/onkeydown=/);}});
+test('toggle and keyboard use the same answer state',()=>{const ans={style:{display:''}};let state='false',prevented=0;const el={querySelector:()=>ans,setAttribute:(n,v)=>{assert.equal(n,'aria-expanded');state=v;}};ctx.toggleAnswer(el);assert.equal(ans.style.display,'block');assert.equal(state,'true');ctx.handleCardKey({key:' ',preventDefault(){prevented++;}},el);assert.equal(ans.style.display,'none');assert.equal(state,'false');assert.equal(prevented,1);});
+test('insulation resistance distinction exists',()=>{assert.match(html,/150V以下：0\.1MΩ/);assert.match(html,/150V超：0\.2MΩ/);assert.match(html,/300V超の低圧電路：0\.4MΩ/);});
